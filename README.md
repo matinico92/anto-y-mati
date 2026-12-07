@@ -1,1 +1,0 @@
-# anto-y-mati
