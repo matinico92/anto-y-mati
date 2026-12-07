@@ -1,727 +1,1156 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Boda | Invitación &amp; Historia</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display para estética de invitación nupcial -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        graphite: '#2c2926',
-                        pencil: '#6e655f',
-                        paper: '#ffffff',
-                        champagne: '#a48763',
-                        sand: '#f6f3ee',
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anto y Mati — Nos Casamos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Serif romántica) & Montserrat (Sans minimalista) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#5E8C6A',
+              light: '#88AF92',
+              dark: '#486E52',
+              soft: '#F2F7F4'
+            },
+            charcoal: '#2C2A29',
+            muted: '#7A746E'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          }
         }
-    </script>
+      }
+    }
+  </script>
+
+  <style>
+    /* Configuración base y prevención de desbordamiento horizontal */
+    html, body {
+      background-color: #FFFFFF;
+      color: #2C2A29;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cada sección ocupa exactamente el alto del viewport (100dvh con fallback 100vh) */
+    .wedding-section {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 580px;
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    /* Palabras que se van completando al scrollear */
+    .reveal-word {
+      opacity: 0.16;
+      transition: opacity 0.25s ease-out, color 0.25s ease-out;
+      display: inline-block;
+    }
+    .reveal-word.active {
+      opacity: 1;
+    }
+
+    /* Animaciones continuas estilo GIF minimalista en SVG line-art */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.16); }
+      30% { transform: scale(0.98); }
+      45% { transform: scale(1.1); }
+    }
+    @keyframes clinkLeft {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      40%, 60% { transform: rotate(7deg) translateX(5px); }
+    }
+    @keyframes clinkRight {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      40%, 60% { transform: rotate(-7deg) translateX(-5px); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(8px) scale(0.5); opacity: 0; }
+      50% { opacity: 0.85; }
+      100% { transform: translateY(-18px) scale(1.1); opacity: 0; }
+    }
+    @keyframes drawLoop {
+      0% { stroke-dashoffset: 320; }
+      45%, 75% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -320; }
+    }
+    @keyframes swayBotanical {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes pinBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes rippleRing {
+      0% { transform: scale(0.6); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    @keyframes sparkleFlash {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .anim-float { animation: floatSlow 4.8s ease-in-out infinite; }
+    .anim-heart { animation: pulseHeart 2.8s ease-in-out infinite; transform-origin: center; }
+    .anim-clink-l { animation: clinkLeft 3.6s ease-in-out infinite; transform-origin: 70px 145px; }
+    .anim-clink-r { animation: clinkRight 3.6s ease-in-out infinite; transform-origin: 130px 145px; }
+    .anim-bubble-1 { animation: bubbleRise 2.6s ease-in infinite; }
+    .anim-bubble-2 { animation: bubbleRise 2.6s ease-in 0.9s infinite; }
+    .anim-bubble-3 { animation: bubbleRise 2.6s ease-in 1.7s infinite; }
+    .anim-draw { stroke-dasharray: 320; animation: drawLoop 6s ease-in-out infinite; }
+    .anim-sway { animation: swayBotanical 5.2s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-pin { animation: pinBounce 2.4s ease-in-out infinite; }
+    .anim-ripple { animation: rippleRing 2.4s ease-out infinite; transform-origin: 100px 152px; }
+    .anim-sparkle { animation: sparkleFlash 2.2s ease-in-out infinite; transform-origin: center; }
+
+    /* Botones flotantes de corazón */
+    .heart-nav-btn {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, filter 0.3s ease;
+    }
+    .heart-nav-btn:hover {
+      transform: scale(1.14);
+    }
+    .heart-nav-btn:active {
+      transform: scale(0.95);
+    }
+    .heart-nav-btn.hidden-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.7);
+    }
+
+    /* Ocultar scrollbar estética pero mantener funcionalidad */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7DCD0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C2318;
+    }
+  </style>
 </head>
-<body class="bg-white text-graphite antialiased selection:bg-sand selection:text-graphite overflow-x-hidden">
+<body class="bg-white text-charcoal selection:bg-gold/15 selection:text-gold-dark">
 
-    <!-- Filtro SVG oculto para dar textura orgánica de trazo de lápiz real a las líneas -->
-    <svg class="hidden" width="0" height="0" aria-hidden="true">
-        <defs>
-            <filter id="pencil-texture" x="-10%" y="-10%" width="120%" height="120%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-        </defs>
-    </svg>
+  <!-- Barra de progreso superior ultra minimalista -->
+  <div class="fixed top-0 left-0 w-full h-[2px] bg-stone-100 z-50">
+    <div id="scroll-progress" class="h-full bg-gold transition-all duration-150 ease-out" style="width: 0%;"></div>
+  </div>
 
-    <!-- Indicador de progreso superior muy sutil -->
-    <div class="fixed top-0 left-0 w-full h-1 bg-sand z-50">
-        <div id="global-progress" class="h-full bg-champagne transition-all duration-150 ease-out" style="width: 0%;"></div>
-    </div>
+  <!-- Indicador lateral discreto de sección (dots minimalistas en desktop) -->
+  <nav aria-label="Progreso de secciones" class="hidden md:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3">
+    <button onclick="scrollToSection(0)" class="section-dot w-2 h-2 rounded-full bg-gold transition-all duration-300" aria-label="Ir a sección 1"></button>
+    <button onclick="scrollToSection(1)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 2"></button>
+    <button onclick="scrollToSection(2)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 3"></button>
+    <button onclick="scrollToSection(3)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 4"></button>
+    <button onclick="scrollToSection(4)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 5"></button>
+    <button onclick="scrollToSection(5)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 6"></button>
+    <button onclick="scrollToSection(6)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 7"></button>
+    <button onclick="scrollToSection(7)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 8"></button>
+    <button onclick="scrollToSection(8)" class="section-dot w-1.5 h-1.5 rounded-full bg-stone-300 hover:bg-gold/60 transition-all duration-300" aria-label="Ir a sección 9"></button>
+  </nav>
 
-    <!-- Navegación Lateral por Puntos (Desktop) -->
-    <nav aria-label="Navegación de secciones" class="fixed left-4 md:left-8 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col gap-2.5">
-        <button onclick="scrollToSection(0)" class="nav-dot w-2.5 h-2.5 rounded-full bg-champagne transition-all duration-300 scale-125" aria-label="Ir a sección 1"></button>
-        <button onclick="scrollToSection(1)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 2"></button>
-        <button onclick="scrollToSection(2)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 3"></button>
-        <button onclick="scrollToSection(3)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 4"></button>
-        <button onclick="scrollToSection(4)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 5"></button>
-        <button onclick="scrollToSection(5)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 6"></button>
-        <button onclick="scrollToSection(6)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 7"></button>
-        <button onclick="scrollToSection(7)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 8"></button>
-        <button onclick="scrollToSection(8)" class="nav-dot w-2.5 h-2.5 rounded-full bg-neutral-200 hover:bg-champagne/70 transition-all duration-300" aria-label="Ir a sección 9"></button>
-    </nav>
+  <!-- Pestaña lateral exclusiva para mutear/desmutear la música de fondo -->
+  <button id="music-toggle" onclick="toggleMuteMusic()" aria-label="Silenciar o activar música de fondo"
+    class="fixed right-0 top-1/4 -translate-y-1/2 z-40 bg-gold hover:bg-gold-dark text-white pl-3.5 pr-3 py-3 rounded-l-full shadow-sm transition-all duration-300 flex items-center gap-2 group">
+    <span id="music-icon" class="flex items-center justify-center w-5 h-5">
+      <!-- Ícono Parlante activo con ondas (estado inicial) -->
+      <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </span>
+    <span id="music-label" class="hidden sm:inline-block text-[10px] font-sans uppercase tracking-[0.2em] max-w-0 overflow-hidden group-hover:max-w-[95px] transition-all duration-300 whitespace-nowrap">
+      Silenciar
+    </span>
+  </button>
 
-    <!-- Controles Flotantes: Flechas Arriba y Abajo -->
-    <div class="fixed right-4 md:right-8 bottom-6 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-40 flex flex-row md:flex-col gap-2">
-        <button id="btn-prev" onclick="navigateSection(-1)" aria-label="Sección anterior"
-            class="p-3 rounded-full bg-white/95 backdrop-blur-sm border border-champagne/35 text-graphite shadow-sm hover:bg-champagne hover:text-white hover:border-champagne transition-all duration-300 disabled:opacity-30 disabled:pointer-events-none">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+  <!-- Flechas flotantes con forma de corazón (Arriba y Abajo) -->
+  <div class="fixed right-4 md:right-7 bottom-5 md:bottom-8 z-40 flex flex-col gap-2.5">
+    <!-- Botón Corazón Arriba -->
+    <button id="btn-prev-section" onclick="navigateSection(-1)" aria-label="Sección anterior"
+      class="heart-nav-btn hidden-btn relative w-12 h-12 md:w-13 md:h-13 flex items-center justify-center focus:outline-none drop-shadow-sm">
+      <svg viewBox="0 0 48 44" class="w-full h-full">
+        <path d="M24 41.5C24 41.5 3 28.2 3 13.8C3 7.3 8.1 2.5 14.3 2.5C18.2 2.5 21.8 4.5 24 7.7C26.2 4.5 29.8 2.5 33.7 2.5C39.9 2.5 45 7.3 45 13.8C45 28.2 24 41.5 24 41.5Z"
+          fill="#FFFFFF" stroke="#8C2318" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Flecha apuntando hacia arriba dentro del corazón -->
+        <path d="M19 22L24 17L29 22M24 17.5V27.5" fill="none" stroke="#5E8C6A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- Botón Corazón Abajo -->
+    <button id="btn-next-section" onclick="navigateSection(1)" aria-label="Siguiente sección"
+      class="heart-nav-btn relative w-12 h-12 md:w-13 md:h-13 flex items-center justify-center focus:outline-none drop-shadow-sm">
+      <svg viewBox="0 0 48 44" class="w-full h-full">
+        <path d="M24 41.5C24 41.5 3 28.2 3 13.8C3 7.3 8.1 2.5 14.3 2.5C18.2 2.5 21.8 4.5 24 7.7C26.2 4.5 29.8 2.5 33.7 2.5C39.9 2.5 45 7.3 45 13.8C45 28.2 24 41.5 24 41.5Z"
+          fill="#FFFFFF" stroke="#8C2318" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- Flecha apuntando hacia abajo dentro del corazón -->
+        <path d="M19 20L24 25L29 20M24 24.5V14.5" fill="none" stroke="#5E8C6A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main id="sections-container">
+
+    <!-- =========================================================
+         SECCIÓN 1 (Impar): Texto a la DERECHA, Ilustración a la IZQUIERDA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="0">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 1 en desktop = izquierda) -->
+        <div class="order-2 md:order-1 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 1: Anillos entrelazados con brillo -->
+            <svg viewBox="0 0 220 220" class="w-full h-full anim-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Destellos suaves -->
+              <path d="M110 38V48M105 43H115" stroke="#8C2318" stroke-width="1.4" stroke-linecap="round" class="anim-sparkle"/>
+              <path d="M62 66V74M58 70H66" stroke="#88AF92" stroke-width="1.2" stroke-linecap="round" class="anim-sparkle" style="animation-delay: 0.7s"/>
+              <path d="M158 66V74M154 70H162" stroke="#88AF92" stroke-width="1.2" stroke-linecap="round" class="anim-sparkle" style="animation-delay: 1.4s"/>
+              
+              <!-- Diamante sutil sobre el anillo derecho -->
+              <polygon points="134,64 142,73 134,82 126,73" stroke="#8C2318" stroke-width="1.5" fill="#FFFFFF"/>
+              <line x1="126" y1="73" x2="142" y2="73" stroke="#8C2318" stroke-width="1"/>
+
+              <!-- Anillo Izquierdo -->
+              <circle cx="88" cy="122" r="38" stroke="#2C2A29" stroke-width="1.6"/>
+              <circle cx="88" cy="122" r="33" stroke="#8C2318" stroke-width="0.9" stroke-dasharray="4 3"/>
+
+              <!-- Anillo Derecho entrelazado -->
+              <circle cx="132" cy="122" r="38" stroke="#8C2318" stroke-width="1.8"/>
+              <circle cx="132" cy="122" r="33" stroke="#2C2A29" stroke-width="0.8"/>
+
+              <!-- Pequeño corazón en el centro de unión -->
+              <path d="M110 176C110 176 101 170 101 164.5C101 161.8 103.1 160 105.6 160C107.4 160 109.1 161 110 162.4C110.9 161 112.6 160 114.4 160C116.9 160 119 161.8 119 164.5C119 170 110 176 110 176Z"
+                fill="#5E8C6A" class="anim-heart"/>
             </svg>
-        </button>
-        <button id="btn-next" onclick="navigateSection(1)" aria-label="Siguiente sección"
-            class="p-3 rounded-full bg-white/95 backdrop-blur-sm border border-champagne/35 text-graphite shadow-sm hover:bg-champagne hover:text-white hover:border-champagne transition-all duration-300 disabled:opacity-30 disabled:pointer-events-none">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </div>
+        </div>
+
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 2 en desktop = derecha) -->
+        <div class="order-1 md:order-2 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            Nos Casamos
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-charcoal tracking-tight mb-4 sm:mb-6">
+            Sofía <span class="italic text-gold font-normal">&amp;</span> Mateo
+          </h1>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-6"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md">
+            Hay momentos en la vida que son especiales por sí solos, pero compartirlos con quienes más queremos los vuelve inolvidables.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2 (Par): Texto a la IZQUIERDA, Ilustración a la DERECHA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="1">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 1 en desktop = izquierda) -->
+        <div class="order-1 md:order-1 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-end text-center md:text-right md:pr-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            Nuestra Historia
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal mb-4 sm:mb-5">
+            Ocho años de aventuras
+          </h2>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-5"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md">
+            Desde aquel primer café lluvioso en Buenos Aires hasta hoy, cada paso nos trajo a elegirnos para toda la vida.
+          </p>
+        </div>
+
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 2 en desktop = derecha) -->
+        <div class="order-2 md:order-2 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 2: Dos copas brindando con burbujas -->
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Burbujas subiendo -->
+              <circle cx="96" cy="54" r="2.2" stroke="#8C2318" stroke-width="1.2" class="anim-bubble-1"/>
+              <circle cx="105" cy="48" r="1.8" fill="#8C2318" class="anim-bubble-2"/>
+              <circle cx="100" cy="62" r="2.6" stroke="#88AF92" stroke-width="1.2" class="anim-bubble-3"/>
+              
+              <!-- Destello de brindis -->
+              <path d="M100 32V40M92 36L96 39M108 36L104 39" stroke="#8C2318" stroke-width="1.3" stroke-linecap="round" class="anim-sparkle"/>
+
+              <!-- Copa Izquierda -->
+              <g class="anim-clink-l">
+                <path d="M58 64H82L79 94C78.3 101 74 106 70 106C66 106 61.7 101 61 94L58 64Z" stroke="#2C2A29" stroke-width="1.6" fill="#FFFFFF"/>
+                <path d="M60.5 82H79.5" stroke="#8C2318" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <line x1="70" y1="106" x2="70" y2="145" stroke="#2C2A29" stroke-width="1.6"/>
+                <line x1="58" y1="145" x2="82" y2="145" stroke="#2C2A29" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Copa Derecha -->
+              <g class="anim-clink-r">
+                <path d="M118 64H142L139 94C138.3 101 134 106 130 106C126 106 121.7 101 121 94L118 64Z" stroke="#5E8C6A" stroke-width="1.6" fill="#FFFFFF"/>
+                <path d="M120.5 82H139.5" stroke="#2C2A29" stroke-width="1.1" stroke-dasharray="2 2"/>
+                <line x1="130" y1="106" x2="130" y2="145" stroke="#5E8C6A" stroke-width="1.6"/>
+                <line x1="118" y1="145" x2="142" y2="145" stroke="#5E8C6A" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
             </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3 (Impar): Texto a la DERECHA, Ilustración a la IZQUIERDA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="2">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 1 en desktop = izquierda) -->
+        <div class="order-2 md:order-1 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 3: Carta de amor con corazón latiendo -->
+            <svg viewBox="0 0 210 210" class="w-full h-full anim-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tarjeta interior sobresaliendo -->
+              <path d="M58 95V52H152V95" stroke="#5E8C6A" stroke-width="1.4" fill="#FFFFFF"/>
+              <line x1="76" y1="68" x2="134" y2="68" stroke="#88AF92" stroke-width="1.1" stroke-linecap="round"/>
+              <line x1="84" y1="78" x2="126" y2="78" stroke="#88AF92" stroke-width="1.1" stroke-linecap="round"/>
+
+              <!-- Cuerpo del sobre -->
+              <rect x="44" y="88" width="122" height="78" rx="3" stroke="#2C2A29" stroke-width="1.6" fill="#FFFFFF"/>
+              <!-- Solapas diagonales -->
+              <path d="M44 88L105 130L166 88" stroke="#2C2A29" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M44 166L88 122M166 166L122 122" stroke="#2C2A29" stroke-width="1.2" stroke-opacity="0.45"/>
+
+              <!-- Sello de lacre en forma de corazón latiendo -->
+              <path d="M105 139C105 139 92 130.5 92 122.2C92 118.2 95.1 115.5 98.7 115.5C101.2 115.5 103.6 116.9 105 119C106.4 116.9 108.8 115.5 111.3 115.5C114.9 115.5 118 118.2 118 122.2C118 130.5 105 139 105 139Z"
+                fill="#5E8C6A" class="anim-heart"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 2 en desktop = derecha) -->
+        <div class="order-1 md:order-2 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            La Propuesta
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal mb-4 sm:mb-5">
+            Un sí bajo las estrellas
+          </h2>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-5"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md">
+            Con el corazón lleno de ilusión, decidimos dar el siguiente paso y celebrar el amor junto a nuestra familia y amigos.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4 (Par): Texto a la IZQUIERDA, Ilustración a la DERECHA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="3">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 1 en desktop = izquierda) -->
+        <div class="order-1 md:order-1 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-end text-center md:text-right md:pr-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            La Ceremonia
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal mb-4 sm:mb-5">
+            17:30 Hs · Altar al aire libre
+          </h2>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-5"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md">
+            Rodeados de naturaleza y luz de atardecer, intercambiaramos nuestros votos en una ceremonia íntima y emotiva.
+          </p>
+        </div>
+
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 2 en desktop = derecha) -->
+        <div class="order-2 md:order-2 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 4: Arco floral minimalista mecido por la brisa -->
+            <svg viewBox="0 0 210 210" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Base suelo -->
+              <line x1="45" y1="170" x2="165" y2="170" stroke="#2C2A29" stroke-width="1.4" stroke-linecap="round"/>
+              
+              <!-- Arco nupcial -->
+              <path d="M62 170V98C62 74.2 81.2 55 105 55C128.8 55 148 74.2 148 98V170" stroke="#2C2A29" stroke-width="1.6"/>
+              <path d="M69 170V99C69 79.1 85.1 63 105 63C124.9 63 141 79.1 141 99V170" stroke="#5E8C6A" stroke-width="1" stroke-dasharray="3 3"/>
+
+              <!-- Ramas y flores superiores animadas suavemente -->
+              <g class="anim-sway">
+                <path d="M78 64C92 48 118 48 132 64" stroke="#5E8C6A" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Hojas -->
+                <path d="M88 56C82 50 76 52 75 56C79 58 84 58 88 56Z" stroke="#5E8C6A" stroke-width="1.3" fill="#FFFFFF"/>
+                <path d="M122 56C128 50 134 52 135 56C131 58 126 58 122 56Z" stroke="#5E8C6A" stroke-width="1.3" fill="#FFFFFF"/>
+                <!-- Flor central -->
+                <circle cx="105" cy="52" r="6" stroke="#2C2A29" stroke-width="1.4" fill="#FFFFFF"/>
+                <circle cx="105" cy="52" r="2" fill="#5E8C6A"/>
+                <circle cx="93" cy="57" r="4" stroke="#5E8C6A" stroke-width="1.3" fill="#FFFFFF"/>
+                <circle cx="117" cy="57" r="4" stroke="#5E8C6A" stroke-width="1.3" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Colgante corazón en el centro del arco -->
+              <line x1="105" y1="63" x2="105" y2="92" stroke="#5E8C6A" stroke-width="1.1"/>
+              <path d="M105 104C105 104 97 98.8 97 93.8C97 91.3 99 89.6 101.2 89.6C102.8 89.6 104.2 90.5 105 91.8C105.8 90.5 107.2 89.6 108.8 89.6C111 89.6 113 91.3 113 93.8C113 98.8 105 104 105 104Z"
+                stroke="#5E8C6A" stroke-width="1.4" fill="#FFFFFF" class="anim-heart"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5 (Impar): Texto a la DERECHA, Ilustración a la IZQUIERDA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="4">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 1 en desktop = izquierda) -->
+        <div class="order-2 md:order-1 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 5: Pin de ubicación con ondas -->
+            <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ondas en el suelo -->
+              <ellipse cx="100" cy="152" rx="22" ry="7" stroke="#5E8C6A" stroke-width="1.2" class="anim-ripple"/>
+              <ellipse cx="100" cy="152" rx="14" ry="4.5" stroke="#2C2A29" stroke-width="1.1"/>
+
+              <!-- Pin de mapa saltando suavemente -->
+              <g class="anim-pin">
+                <path d="M100 44C79.5 44 63 60.5 63 81C63 108.5 100 144 100 144C100 144 137 108.5 137 81C137 60.5 120.5 44 100 44Z"
+                  stroke="#2C2A29" stroke-width="1.6" fill="#FFFFFF"/>
+                <!-- Corazón dentro del pin -->
+                <path d="M100 94C100 94 88 86.2 88 78.6C88 74.9 90.9 72.4 94.2 72.4C96.5 72.4 98.7 73.7 100 75.6C101.3 73.7 103.5 72.4 105.8 72.4C109.1 72.4 112 74.9 112 78.6C112 86.2 100 94 100 94Z"
+                  stroke="#5E8C6A" stroke-width="1.5" fill="#5E8C6A" fill-opacity="0.12"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 2 en desktop = derecha) -->
+        <div class="order-1 md:order-2 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            El Lugar
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal mb-4 sm:mb-5">
+            Estancia Santa Elena
+          </h2>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-5"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md mb-4">
+            Camino de los Tilas 1420, Pilar. Un rincón rodeado de arboledas centenarias para festejar hasta el amanecer.
+          </p>
+          <a href="https://maps.google.com/?q=Pilar,Buenos+Aires" target="_blank" rel="noopener noreferrer"
+            class="font-sans text-[11px] uppercase tracking-[0.22em] text-gold hover:text-charcoal border-b border-gold/50 pb-1 transition-colors">
+            Ver ubicación en el mapa →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 6 (Par): Texto a la IZQUIERDA, Ilustración a la DERECHA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="5">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 1 en desktop = izquierda) -->
+        <div class="order-1 md:order-1 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-end text-center md:text-right md:pr-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            Dress Code
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal mb-4 sm:mb-5">
+            Elegante · Tonos Tierra &amp; Neutros
+          </h2>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-5"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md">
+            Te invitamos a vestir cómodo y elegante, reservando el color blanco exclusivamente para la novia.
+          </p>
+        </div>
+
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 2 en desktop = derecha) -->
+        <div class="order-2 md:order-2 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 6: Moño / corbatín y detalles de gala -->
+            <svg viewBox="0 0 210 210" class="w-full h-full anim-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Percha minimalista -->
+              <path d="M105 56C105 50 110 46 115 48C119 50 119 56 114 59L105 65" stroke="#5E8C6A" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M52 94L105 65L158 94" stroke="#2C2A29" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="52" y1="94" x2="158" y2="94" stroke="#2C2A29" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Moño / Corbatín elegante en el centro -->
+              <g class="anim-sway">
+                <path d="M105 126L76 112V140L105 126Z" stroke="#5E8C6A" stroke-width="1.6" fill="#FFFFFF" stroke-linejoin="round"/>
+                <path d="M105 126L134 112V140L105 126Z" stroke="#5E8C6A" stroke-width="1.6" fill="#FFFFFF" stroke-linejoin="round"/>
+                <rect x="100" y="119" width="10" height="14" rx="2" stroke="#2C2A29" stroke-width="1.5" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Destellos -->
+              <path d="M74 156V162M71 159H77" stroke="#5E8C6A" stroke-width="1.2" stroke-linecap="round" class="anim-sparkle"/>
+              <path d="M136 156V162M133 159H139" stroke="#5E8C6A" stroke-width="1.2" stroke-linecap="round" class="anim-sparkle" style="animation-delay: 1s"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 7 (Impar): Texto a la DERECHA, Ilustración a la IZQUIERDA (Desktop)
+         En Mobile: Texto ARRIBA, Ilustración ABAJO
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6 md:px-16 lg:px-24" data-index="6">
+      <div class="w-full max-w-6xl h-full flex flex-col md:flex-row items-center justify-between py-6 md:py-0">
+        
+        <!-- Ilustración (Orden 2 en mobile = abajo, Orden 1 en desktop = izquierda) -->
+        <div class="order-2 md:order-1 w-full md:w-1/2 h-[46%] md:h-full flex items-center justify-center parallax-el" data-speed="-0.08">
+          <div class="w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Ilustración GIF/SVG Animada 7: Ramo de olivo y flores con trazo continuo -->
+            <svg viewBox="0 0 210 210" class="w-full h-full anim-sway" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tallo principal -->
+              <path d="M105 168C105 135 98 102 108 52" stroke="#2C2A29" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M104 142C86 126 74 106 72 82" stroke="#5E8C6A" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M103 130C122 114 134 96 138 74" stroke="#5E8C6A" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Hojas de olivo minimalistas -->
+              <path d="M84 118C74 114 68 106 70 100C76 102 82 110 84 118Z" stroke="#5E8C6A" stroke-width="1.3" fill="#FFFFFF"/>
+              <path d="M122 108C132 104 138 96 136 90C130 92 124 100 122 108Z" stroke="#5E8C6A" stroke-width="1.3" fill="#FFFFFF"/>
+              <path d="M104 86C94 80 90 70 94 64C100 68 104 78 104 86Z" stroke="#2C2A29" stroke-width="1.3" fill="#FFFFFF"/>
+              <path d="M106 74C116 68 122 58 118 52C112 56 108 66 106 74Z" stroke="#2C2A29" stroke-width="1.3" fill="#FFFFFF"/>
+
+              <!-- Lazo atando el ramo -->
+              <path d="M94 146C100 143 110 143 116 146" stroke="#5E8C6A" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M104 145L94 160M106 145L116 160" stroke="#5E8C6A" stroke-width="1.3" stroke-linecap="round"/>
+
+              <!-- Pequeño corazón flotando sobre el ramo -->
+              <path d="M108 42C108 42 102 38 102 34.2C102 32.3 103.5 31 105.2 31C106.4 31 107.4 31.7 108 32.7C108.6 31.7 109.6 31 110.8 31C112.5 31 114 32.3 114 34.2C114 38 108 42 108 42Z"
+                fill="#5E8C6A" class="anim-heart"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Texto (Orden 1 en mobile = arriba, Orden 2 en desktop = derecha) -->
+        <div class="order-1 md:order-2 w-full md:w-1/2 h-[48%] md:h-full flex flex-col justify-center items-center md:items-start text-center md:text-left md:pl-12 parallax-el" data-speed="0.06">
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+            Un Detalle
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-charcoal mb-4 sm:mb-5">
+            Tu presencia es nuestro regalo
+          </h2>
+          <div class="w-12 h-[1px] bg-gold/60 mb-4 sm:mb-5"></div>
+          <p class="scrub-text font-serif text-xl sm:text-2xl lg:text-[26px] leading-relaxed text-charcoal max-w-md">
+            Lo más importante para nosotros es celebrar juntos. Si además deseás colaborar con nuestra luna de miel, habrá un cofre en el salón.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 8: CONTADOR REGRESIVO (Sin imagen, estilo exacto de referencia)
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6" data-index="7">
+      <div class="w-full max-w-xl flex flex-col items-center justify-center text-center parallax-el" data-speed="0.04">
+        
+        <!-- Título superior -->
+        <p class="font-sans text-xs sm:text-sm uppercase tracking-[0.28em] text-gold font-medium mb-3 sm:mb-4">
+          AGENDÁ LA FECHA
+        </p>
+
+        <!-- Fecha destacada -->
+        <h2 class="font-serif text-5xl sm:text-6xl md:text-7xl font-normal text-charcoal tracking-tight mb-5 sm:mb-6">
+          26 de Junio
+        </h2>
+
+        <!-- Línea divisoria horizontal corta -->
+        <div class="w-16 h-[1px] bg-stone-400/70 mb-9 sm:mb-11"></div>
+
+        <!-- Contador regresivo en tiempo real -->
+        <div class="flex items-start justify-center gap-3 sm:gap-5 md:gap-6 mb-11 sm:mb-14" aria-live="polite">
+          <!-- Días -->
+          <div class="flex flex-col items-center min-w-[54px] sm:min-w-[68px]">
+            <span id="cd-days" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold font-normal leading-none">00</span>
+            <span class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted mt-2.5">DÍAS</span>
+          </div>
+
+          <span class="font-serif text-3xl sm:text-4xl md:text-5xl text-gold/70 leading-none pt-0.5">:</span>
+
+          <!-- Horas -->
+          <div class="flex flex-col items-center min-w-[54px] sm:min-w-[68px]">
+            <span id="cd-hours" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold font-normal leading-none">00</span>
+            <span class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted mt-2.5">HS</span>
+          </div>
+
+          <span class="font-serif text-3xl sm:text-4xl md:text-5xl text-gold/70 leading-none pt-0.5">:</span>
+
+          <!-- Minutos -->
+          <div class="flex flex-col items-center min-w-[54px] sm:min-w-[68px]">
+            <span id="cd-minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold font-normal leading-none">00</span>
+            <span class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted mt-2.5">MIN</span>
+          </div>
+
+          <span class="font-serif text-3xl sm:text-4xl md:text-5xl text-gold/70 leading-none pt-0.5">:</span>
+
+          <!-- Segundos -->
+          <div class="flex flex-col items-center min-w-[54px] sm:min-w-[68px]">
+            <span id="cd-seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl text-gold font-normal leading-none">00</span>
+            <span class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted mt-2.5">SEG</span>
+          </div>
+        </div>
+
+        <!-- Botón ovalado (pill) para agendar en Google Calendar -->
+        <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-3 px-9 sm:px-11 py-4 rounded-full border border-gold text-gold hover:bg-gold hover:text-white transition-all duration-300 group">
+          <!-- Ícono minimalista de calendario -->
+          <svg class="w-4 h-4 stroke-current transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em]">
+            AGENDAR FECHA
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 9: CIERRE Y CONFIRMACIÓN DE ASISTENCIA (Solo texto y botón)
+         ========================================================= -->
+    <section class="wedding-section flex items-center justify-center px-6" data-index="8">
+      <div class="w-full max-w-2xl flex flex-col items-center justify-center text-center parallax-el" data-speed="0.04">
+        
+        <span class="font-sans text-xs uppercase tracking-[0.28em] text-gold font-medium mb-4">
+          Te Esperamos
+        </span>
+
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-charcoal leading-tight mb-6">
+          Nos encantaría compartir este día tan especial con vos
+        </h2>
+
+        <div class="w-16 h-[1px] bg-gold/60 mb-7"></div>
+
+        <p class="scrub-text font-serif text-xl sm:text-2xl text-charcoal/90 leading-relaxed max-w-lg mb-10">
+          Por favor confirmá tu asistencia antes del 1 de Junio para que podamos preparar cada detalle pensando en vos.
+        </p>
+
+        <!-- Botón ovalado de Confirmación -->
+        <button onclick="openRsvpModal()"
+          class="inline-flex items-center justify-center gap-3 px-10 sm:px-12 py-4 rounded-full bg-gold text-white border border-gold hover:bg-transparent hover:text-gold transition-all duration-300 shadow-sm">
+          <span class="font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em]">
+            CONFIRMAR ASISTENCIA
+          </span>
         </button>
+
+        <!-- Firma minimalista inferior -->
+        <p class="font-serif italic text-lg text-muted mt-14">
+          Con amor, Sofía &amp; Mateo
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL MINIMALISTA DE CONFIRMACIÓN DE ASISTENCIA (RSVP)
+       ========================================================= -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-[2px] p-4 transition-opacity duration-300">
+    <div class="bg-white w-full max-w-md rounded-2xl border border-stone-200 p-7 sm:p-9 relative shadow-xl">
+      
+      <!-- Botón cerrar -->
+      <button onclick="closeRsvpModal()" aria-label="Cerrar ventana"
+        class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full text-muted hover:text-charcoal hover:bg-stone-100 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Formulario -->
+      <div id="rsvp-form-container">
+        <div class="text-center mb-6">
+          <span class="font-sans text-[10px] uppercase tracking-[0.26em] text-gold font-medium">RSVP</span>
+          <h3 class="font-serif text-3xl text-charcoal mt-1">Confirmá tu asistencia</h3>
+        </div>
+
+        <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-4">
+          <div>
+            <label for="guest-name" class="block font-sans text-[11px] uppercase tracking-[0.18em] text-muted mb-1.5">
+              Nombre y Apellido *
+            </label>
+            <input type="text" id="guest-name" required placeholder="Ej. Camila Fernández"
+              class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-gold focus:outline-none font-serif text-lg text-charcoal bg-white">
+          </div>
+
+          <div>
+            <label class="block font-sans text-[11px] uppercase tracking-[0.18em] text-muted mb-1.5">
+              ¿Vas a asistir? *
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attending" value="si" checked class="peer sr-only">
+                <div class="text-center py-2.5 px-3 rounded-xl border border-stone-200 peer-checked:border-gold peer-checked:bg-gold/5 peer-checked:text-gold font-sans text-xs uppercase tracking-[0.15em] transition-all">
+                  Sí, allí estaré
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attending" value="no" class="peer sr-only">
+                <div class="text-center py-2.5 px-3 rounded-xl border border-stone-200 peer-checked:border-gold peer-checked:bg-gold/5 peer-checked:text-gold font-sans text-xs uppercase tracking-[0.15em] transition-all">
+                  No podré ir
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-diet" class="block font-sans text-[11px] uppercase tracking-[0.18em] text-muted mb-1.5">
+              Restricciones alimentarias
+            </label>
+            <input type="text" id="guest-diet" placeholder="Vegetariano, celíaco, ninguna..."
+              class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-gold focus:outline-none font-serif text-lg text-charcoal bg-white">
+          </div>
+
+          <div>
+            <label for="guest-message" class="block font-sans text-[11px] uppercase tracking-[0.18em] text-muted mb-1.5">
+              Mensaje para los novios
+            </label>
+            <textarea id="guest-message" rows="2" placeholder="Escribinos unas palabras o sugerí una canción..."
+              class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-gold focus:outline-none font-serif text-lg text-charcoal bg-white resize-none"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit"
+              class="w-full py-3.5 rounded-full bg-gold text-white font-sans text-xs font-medium uppercase tracking-[0.22em] hover:bg-gold-dark transition-colors">
+              ENVIAR CONFIRMACIÓN
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Mensaje de éxito tras confirmar -->
+      <div id="rsvp-success" class="hidden text-center py-6">
+        <div class="w-12 h-12 rounded-full border border-gold text-gold flex items-center justify-center mx-auto mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 class="font-serif text-3xl text-charcoal mb-2">¡Gracias por confirmar!</h3>
+        <p id="rsvp-success-text" class="font-serif text-xl text-muted mb-7">
+          Registramos tu respuesta con mucha alegría.
+        </p>
+        <button onclick="closeRsvpModal()"
+          class="px-8 py-3 rounded-full border border-gold text-gold font-sans text-xs uppercase tracking-[0.2em] hover:bg-gold hover:text-white transition-colors">
+          VOLVER A LA INVITACIÓN
+        </button>
+      </div>
+
     </div>
+  </div>
 
-    <!-- Contenedor Principal de Secciones -->
-    <main id="main-container">
+  <!-- =========================================================
+       JAVASCRIPT: Scroll Scrubbing Text, Parallax, Corazones, Contador y GCal
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = Array.from(document.querySelectorAll('.wedding-section'));
+      const btnPrev = document.getElementById('btn-prev-section');
+      const btnNext = document.getElementById('btn-next-section');
+      const progressBar = document.getElementById('scroll-progress');
+      const dots = Array.from(document.querySelectorAll('.section-dot'));
+      let currentSectionIndex = 0;
 
-        <!-- =========================================================
-             SECCIÓN 1: TEXTO A LA DERECHA | DIBUJO A LA IZQUIERDA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-sand" data-index="0">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Derecha en Desktop) -->
-                <div class="text-content order-1 md:order-2 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo I &mdash; El Encuentro</span>
-                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        El primer trazo sobre el papel en blanco
-                    </h1>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Todo comienza con un gesto sutil. Un cruce de miradas que roza lo esencial y da forma a una historia compartida antes de imaginar el final.
-                    </p>
-                </div>
+      // 1. Preparar el texto que se completa al scrollear dividiéndolo en palabras
+      const scrubParagraphs = document.querySelectorAll('.scrub-text');
+      scrubParagraphs.forEach(p => {
+        const rawText = p.textContent.trim();
+        const words = rawText.split(/\s+/);
+        p.innerHTML = words
+          .map(word => `<span class="reveal-word">${word}</span>`)
+          .join(' ');
+      });
 
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Izquierda en Desktop) -->
-                <div class="drawing-container order-2 md:order-1 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Líneas guía de boceto muy suaves -->
-                        <line class="pencil-path" x1="200" y1="30" x2="200" y2="370" stroke="#d4d4d4" stroke-width="0.8" stroke-dasharray="4 4"/>
-                        <line class="pencil-path" x1="50" y1="180" x2="350" y2="180" stroke="#d4d4d4" stroke-width="0.8" stroke-dasharray="4 4"/>
-                        <circle class="pencil-path" cx="200" cy="170" r="85" stroke="#c8c8c8" stroke-width="0.8"/>
+      // 2. Configurar enlace dinámico de Google Calendar para el 26 de Junio de 2027
+      const eventTitle = encodeURIComponent('Casamiento de Sofía & Mateo');
+      const eventDetails = encodeURIComponent('¡Celebramos nuestro casamiento! Ceremonia y fiesta en Estancia Santa Elena.');
+      const eventLocation = encodeURIComponent('Estancia Santa Elena, Camino de los Tilas 1420, Pilar, Buenos Aires');
+      // 26 de Junio de 2027, de 17:30 a 03:00 (hora Argentina UTC-3 => 20:30Z a 06:00Z del 27)
+      const eventDates = '20270626T203000Z/20270627T060000Z';
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=${eventDates}&details=${eventDetails}&location=${eventLocation}`;
+      const gcalLink = document.getElementById('gcal-link');
+      if (gcalLink) gcalLink.href = gcalUrl;
 
-                        <!-- Silueta de la bombilla / idea -->
-                        <path class="pencil-path" d="M165 255 C165 225, 120 205, 120 155 C120 108, 156 75, 200 75 C244 75, 280 108, 280 155 C280 205, 235 225, 235 255" stroke="#262626" stroke-width="2" stroke-linecap="round"/>
-                        <!-- Segundo trazo de refuerzo estilo boceto -->
-                        <path class="pencil-path" d="M168 255 C168 223, 124 203, 124 155 C124 111, 158 79, 200 79 C242 79, 276 111, 276 155" stroke="#525252" stroke-width="1" stroke-linecap="round"/>
-                        
-                        <!-- Casquillo de la bombilla -->
-                        <path class="pencil-path" d="M165 262 L235 262 M168 274 L232 274 M172 286 L228 286 M182 298 L218 298" stroke="#262626" stroke-width="2" stroke-linecap="round"/>
-                        
-                        <!-- Filamento interior -->
-                        <path class="pencil-path" d="M185 255 L185 185 L193 175 L200 185 L207 175 L215 185 L215 255" stroke="#404040" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        
-                        <!-- Rayos de luz en lápiz -->
-                        <path class="pencil-path" d="M200 25 L200 50 M105 65 L122 82 M295 65 L278 82 M65 155 L92 155 M335 155 L308 155 M95 235 L115 220 M305 235 L285 220" stroke="#262626" stroke-width="1.8" stroke-linecap="round"/>
-                        
-                        <!-- Sombreado achurado manual -->
-                        <path class="pencil-path" d="M245 115 L260 105 M252 128 L268 118 M256 141 L272 131 M255 155 L271 145 M248 170 L264 160" stroke="#737373" stroke-width="1" stroke-linecap="round"/>
-                    </svg>
-                </div>
+      // 3. Contador regresivo hacia el 26 de Junio de 2027
+      const targetDate = new Date('2027-06-26T17:30:00-03:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
 
-            </div>
-        </section>
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
 
-        <!-- =========================================================
-             SECCIÓN 2: TEXTO A LA IZQUIERDA | DIBUJO A LA DERECHA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-neutral-100" data-index="1">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Izquierda en Desktop) -->
-                <div class="text-content order-1 md:order-1 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo II &mdash; Los Cimientos</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        Geometría, ritmo y proporción
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        A medida que avanzamos, cada encuentro cobra sentido. Cada paso construye el equilibrio entre la calma diaria y la emoción de lo nuevo.
-                    </p>
-                </div>
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Derecha en Desktop) -->
-                <div class="drawing-container order-2 md:order-2 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Líneas de perspectiva arquitectónica -->
-                        <line class="pencil-path" x1="20" y1="320" x2="380" y2="320" stroke="#a3a3a3" stroke-width="1"/>
-                        <line class="pencil-path" x1="40" y1="320" x2="200" y2="60" stroke="#d4d4d4" stroke-width="0.9" stroke-dasharray="5 5"/>
-                        <line class="pencil-path" x1="360" y1="320" x2="200" y2="60" stroke="#d4d4d4" stroke-width="0.9" stroke-dasharray="5 5"/>
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
 
-                        <!-- Arco y columnas clásicas / modernas -->
-                        <path class="pencil-path" d="M90 320 L90 160 C90 100, 310 100, 310 160 L310 320" stroke="#262626" stroke-width="2.2" stroke-linecap="round"/>
-                        <path class="pencil-path" d="M115 320 L115 170 C115 125, 285 125, 285 170 L285 320" stroke="#404040" stroke-width="1.5" stroke-linecap="round"/>
-                        
-                        <!-- Escalones -->
-                        <path class="pencil-path" d="M70 320 L330 320 M60 335 L340 335 M50 350 L350 350" stroke="#262626" stroke-width="1.8" stroke-linecap="round"/>
+      // 4. Animación Parallax & Revelado progresivo de palabras al scrollear
+      let ticking = false;
 
-                        <!-- Rosa de los vientos / Compás geométrico central -->
-                        <circle class="pencil-path" cx="200" cy="215" r="55" stroke="#262626" stroke-width="1.6"/>
-                        <circle class="pencil-path" cx="200" cy="215" r="42" stroke="#737373" stroke-width="0.9"/>
-                        <polygon class="pencil-path" points="200,145 212,203 270,215 212,227 200,285 188,227 130,215 188,203" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+      function handleScrollEffects() {
+        const scrollTop = window.scrollY;
+        const viewportHeight = window.innerHeight;
+        const maxScroll = document.documentElement.scrollHeight - viewportHeight;
 
-                        <!-- Achurado lateral de sombra -->
-                        <path class="pencil-path" d="M95 190 L110 180 M95 205 L110 195 M95 220 L110 210 M95 235 L110 225 M95 250 L110 240 M95 265 L110 255 M95 280 L110 270 M95 295 L110 285" stroke="#525252" stroke-width="1.1"/>
-                    </svg>
-                </div>
+        // Actualizar barra superior
+        const totalProgress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, totalProgress))}%`;
 
-            </div>
-        </section>
+        // Detectar sección actual y aplicar efectos por sección
+        sections.forEach((sec, idx) => {
+          const rect = sec.getBoundingClientRect();
+          const secCenter = rect.top + rect.height / 2;
+          const distFromCenter = secCenter - viewportHeight / 2;
 
-        <!-- =========================================================
-             SECCIÓN 3: TEXTO A LA DERECHA | DIBUJO A LA IZQUIERDA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-neutral-100" data-index="2">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Derecha en Desktop) -->
-                <div class="text-content order-1 md:order-2 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo III &mdash; Crecer Juntos</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        El movimiento orgánico de las formas
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Como brotes que acompañan cada estación, nuestro vínculo florece en los pequeños detalles y en la complicidad de cada día.
-                    </p>
-                </div>
+          // Determinar si es la sección activa
+          if (Math.abs(distFromCenter) < viewportHeight * 0.5) {
+            currentSectionIndex = idx;
+          }
 
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Izquierda en Desktop) -->
-                <div class="drawing-container order-2 md:order-1 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Tallo principal -->
-                        <path class="pencil-path" d="M180 360 C175 280, 215 190, 200 70" stroke="#262626" stroke-width="2.3" stroke-linecap="round"/>
-                        
-                        <!-- Hoja izquierda inferior -->
-                        <path class="pencil-path" d="M185 285 C130 275, 85 235, 95 195 C135 195, 175 235, 185 285 Z" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path class="pencil-path" d="M185 285 C150 255, 125 230, 102 203" stroke="#525252" stroke-width="1.1"/>
-                        <path class="pencil-path" d="M152 257 L158 232 M135 240 L140 218 M148 254 L125 256" stroke="#737373" stroke-width="0.9"/>
+          // Efecto Parallax suave en elementos internos
+          const parallaxItems = sec.querySelectorAll('.parallax-el');
+          parallaxItems.forEach(item => {
+            const speed = parseFloat(item.getAttribute('data-speed')) || 0;
+            const translateY = distFromCenter * speed;
+            item.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
+          });
 
-                        <!-- Hoja derecha media -->
-                        <path class="pencil-path" d="M196 225 C255 215, 310 175, 300 130 C255 135, 210 175, 196 225 Z" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path class="pencil-path" d="M196 225 C235 195, 265 170, 293 138" stroke="#525252" stroke-width="1.1"/>
-                        <path class="pencil-path" d="M235 194 L230 168 M258 175 L254 152 M242 190 L268 192" stroke="#737373" stroke-width="0.9"/>
+          // Efecto de texto completándose al scrollear
+          // Cuando la sección entra desde abajo hasta quedar centrada, el progreso va de 0 a 1
+          const wordSpans = sec.querySelectorAll('.reveal-word');
+          if (wordSpans.length > 0) {
+            // Progreso basado en la posición de la sección en el viewport
+            const startPoint = viewportHeight * 0.85;
+            const endPoint = viewportHeight * 0.12;
+            let sectionProgress = (startPoint - rect.top) / (startPoint - endPoint);
+            sectionProgress = Math.max(0, Math.min(1, sectionProgress));
 
-                        <!-- Hoja izquierda superior -->
-                        <path class="pencil-path" d="M201 155 C155 140, 125 100, 140 68 C175 75, 198 110, 201 155 Z" stroke="#262626" stroke-width="1.7" stroke-linejoin="round"/>
-                        <path class="pencil-path" d="M201 155 C180 125, 162 100, 145 75" stroke="#525252" stroke-width="1"/>
-
-                        <!-- Brote superior -->
-                        <path class="pencil-path" d="M200 70 C192 45, 208 25, 222 35 C228 50, 212 65, 200 70 Z" stroke="#262626" stroke-width="1.6"/>
-                        
-                        <!-- Pequeñas partículas / semillas flotando -->
-                        <circle class="pencil-path" cx="120" cy="135" r="2.5" stroke="#404040" stroke-width="1.2"/>
-                        <circle class="pencil-path" cx="275" cy="95" r="3" stroke="#404040" stroke-width="1.2"/>
-                        <circle class="pencil-path" cx="260" cy="260" r="2" stroke="#404040" stroke-width="1.2"/>
-                    </svg>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SECCIÓN 4: TEXTO A LA IZQUIERDA | DIBUJO A LA DERECHA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden" data-index="3">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Izquierda en Desktop) -->
-                <div class="text-content order-1 md:order-1 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo IV &mdash; Horizonte</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        La obra completa lista para explorar
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Cada etapa encaja en su lugar. Un horizonte sereno donde el paisaje compartido invita a seguir caminando juntos.
-                    </p>
-                </div>
-
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Derecha en Desktop) -->
-                <div class="drawing-container order-2 md:order-2 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Sol / Luna minimalista -->
-                        <circle class="pencil-path" cx="285" cy="110" r="32" stroke="#262626" stroke-width="1.8"/>
-                        
-                        <!-- Montañas lejanas -->
-                        <path class="pencil-path" d="M30 260 L130 140 L215 230 L275 165 L370 260" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        
-                        <!-- Aristas internas y sombreado de montañas -->
-                        <path class="pencil-path" d="M130 140 L145 195 L125 225 L140 260" stroke="#404040" stroke-width="1.4" stroke-linecap="round"/>
-                        <path class="pencil-path" d="M275 165 L265 205 L285 235 L275 260" stroke="#404040" stroke-width="1.4" stroke-linecap="round"/>
-                        
-                        <!-- Achurado de ladera derecha -->
-                        <path class="pencil-path" d="M138 160 L158 175 M142 178 L168 196 M146 196 L178 218 M136 215 L172 240 M280 182 L305 200 M284 200 L318 224 M286 220 L328 248" stroke="#737373" stroke-width="1"/>
-
-                        <!-- Línea de horizonte / Lago -->
-                        <line class="pencil-path" x1="20" y1="260" x2="380" y2="260" stroke="#262626" stroke-width="2"/>
-                        
-                        <!-- Reflejos en el agua -->
-                        <path class="pencil-path" d="M85 278 L175 278 M235 282 L320 282 M110 296 L155 296 M255 300 L305 300 M125 314 L145 314 M270 318 L295 318" stroke="#525252" stroke-width="1.4" stroke-linecap="round"/>
-
-                        <!-- Aves en el cielo -->
-                        <path class="pencil-path" d="M170 95 Q178 88 185 95 Q192 88 200 95" stroke="#262626" stroke-width="1.5" stroke-linecap="round"/>
-                        <path class="pencil-path" d="M205 78 Q210 73 215 78 Q220 73 225 78" stroke="#404040" stroke-width="1.2" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SECCIÓN 5: TEXTO A LA DERECHA | DIBUJO A LA IZQUIERDA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-neutral-100" data-index="4">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Derecha en Desktop) -->
-                <div class="text-content order-1 md:order-2 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo V &mdash; El Tiempo</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        El instante exacto en que gira el tiempo
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Pequeños momentos acumulados con ternura que, al unirse, marcan el compás de este gran paso.
-                    </p>
-                </div>
-
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Izquierda en Desktop) -->
-                <div class="drawing-container order-2 md:order-1 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Engranaje principal -->
-                        <circle class="pencil-path" cx="185" cy="210" r="65" stroke="#262626" stroke-width="2"/>
-                        <circle class="pencil-path" cx="185" cy="210" r="26" stroke="#262626" stroke-width="1.8"/>
-                        <circle class="pencil-path" cx="185" cy="210" r="10" stroke="#525252" stroke-width="1.2"/>
-                        <!-- Dientes del engranaje principal -->
-                        <path class="pencil-path" d="M175 145 L175 128 L195 128 L195 145 M175 275 L175 292 L195 292 L195 275 M120 200 L103 200 L103 220 L120 220 M250 200 L267 200 L267 220 L250 220" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path class="pencil-path" d="M136 161 L124 149 L138 135 L150 147 M234 161 L246 149 L232 135 L220 147 M136 259 L124 271 L138 285 L150 273 M234 259 L246 271 L232 285 L220 273" stroke="#404040" stroke-width="1.5" stroke-linejoin="round"/>
-
-                        <!-- Engranaje secundario superior derecho -->
-                        <circle class="pencil-path" cx="275" cy="125" r="34" stroke="#262626" stroke-width="1.7"/>
-                        <circle class="pencil-path" cx="275" cy="125" r="12" stroke="#525252" stroke-width="1.2"/>
-                        <path class="pencil-path" d="M270 91 L270 80 L280 80 L280 91 M270 159 L270 170 L280 170 L280 159 M241 120 L230 120 L230 130 L241 130 M309 120 L320 120 L320 130 L309 130" stroke="#262626" stroke-width="1.5"/>
-
-                        <!-- Líneas de achurado -->
-                        <path class="pencil-path" d="M145 180 L162 192 M140 195 L158 205 M142 215 L158 220" stroke="#737373" stroke-width="1"/>
-                    </svg>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SECCIÓN 6: TEXTO A LA IZQUIERDA | DIBUJO A LA DERECHA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-neutral-100" data-index="5">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Izquierda en Desktop) -->
-                <div class="text-content order-1 md:order-1 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo VI &mdash; Rumbo</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        Vientos de cambio y rumbo claro
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Una brújula que señala siempre el mismo norte: construir un hogar lleno de afecto, libertad y alegría.
-                    </p>
-                </div>
-
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Derecha en Desktop) -->
-                <div class="drawing-container order-2 md:order-2 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Anillo exterior de brújula -->
-                        <circle class="pencil-path" cx="200" cy="200" r="105" stroke="#262626" stroke-width="2.2"/>
-                        <circle class="pencil-path" cx="200" cy="200" r="92" stroke="#525252" stroke-width="1.2"/>
-
-                        <!-- Marcas cardinales -->
-                        <path class="pencil-path" d="M200 95 L200 108 M200 292 L200 305 M95 200 L108 200 M292 200 L305 200" stroke="#262626" stroke-width="2"/>
-                        <!-- Marcas intermedias -->
-                        <path class="pencil-path" d="M126 126 L135 135 M274 126 L265 135 M126 274 L135 265 M274 274 L265 265" stroke="#737373" stroke-width="1.3"/>
-
-                        <!-- Aguja de la brújula -->
-                        <polygon class="pencil-path" points="200,122 216,200 200,278 184,200" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
-                        <line class="pencil-path" x1="184" y1="200" x2="216" y2="200" stroke="#262626" stroke-width="1.5"/>
-                        <circle class="pencil-path" cx="200" cy="200" r="7" stroke="#262626" stroke-width="1.8"/>
-
-                        <!-- Sombreado diagonal en la mitad superior de la aguja -->
-                        <path class="pencil-path" d="M196 150 L206 158 M193 165 L209 177 M190 180 L212 195" stroke="#525252" stroke-width="1.1"/>
-                    </svg>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SECCIÓN 7: TEXTO A LA DERECHA | DIBUJO A LA IZQUIERDA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-neutral-100" data-index="6">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Derecha en Desktop) -->
-                <div class="text-content order-1 md:order-2 w-full md:w-1/2 flex flex-col justify-center space-y-4 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo VII &mdash; Miradas</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        Observar más allá de la superficie
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Detenerse a mirar con atención transforma lo cotidiano en extraordinario, descubriendo la belleza de estar cerca.
-                    </p>
-                </div>
-
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Izquierda en Desktop) -->
-                <div class="drawing-container order-2 md:order-1 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Contorno del ojo artístico -->
-                        <path class="pencil-path" d="M55 200 C105 115, 295 115, 345 200 C295 285, 105 285, 55 200 Z" stroke="#262626" stroke-width="2.2" stroke-linejoin="round"/>
-                        <path class="pencil-path" d="M72 200 C115 132, 285 132, 328 200" stroke="#737373" stroke-width="1"/>
-
-                        <!-- Iris -->
-                        <circle class="pencil-path" cx="200" cy="200" r="56" stroke="#262626" stroke-width="2"/>
-                        <circle class="pencil-path" cx="200" cy="200" r="46" stroke="#525252" stroke-width="1" stroke-dasharray="3 3"/>
-                        <!-- Pupila -->
-                        <circle class="pencil-path" cx="200" cy="200" r="22" stroke="#262626" stroke-width="2"/>
-                        <!-- Brillo en el ojo -->
-                        <circle class="pencil-path" cx="216" cy="182" r="8" stroke="#404040" stroke-width="1.3"/>
-
-                        <!-- Pestañas superiores sutiles -->
-                        <path class="pencil-path" d="M110 158 L95 138 M145 138 L135 116 M185 129 L180 105 M225 130 L232 106 M265 142 L278 120 M298 162 L315 144" stroke="#262626" stroke-width="1.5" stroke-linecap="round"/>
-
-                        <!-- Sombreado radial del iris -->
-                        <path class="pencil-path" d="M200 144 L200 162 M200 238 L200 256 M144 200 L162 200 M238 200 L256 200 M160 160 L173 173 M240 240 L227 227" stroke="#525252" stroke-width="1"/>
-                    </svg>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SECCIÓN 8: INVITACIÓN DE BODA — CONTADOR Y AGENDAR FECHA
-             Sin imagen / dibujo: estética de invitación minimalista centrada
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden border-b border-sand" data-index="7">
-            <div class="max-w-3xl mx-auto w-full flex flex-col items-center justify-center text-center py-12">
-                
-                <div class="text-content w-full flex flex-col items-center justify-center space-y-5 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.32em] text-champagne font-medium">Agendá la fecha</span>
-                    <h2 class="font-serif italic text-4xl sm:text-5xl lg:text-6xl font-normal text-graphite leading-tight">
-                        26 de Junio
-                    </h2>
-                    <div class="w-16 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base font-light leading-relaxed max-w-md">
-                        Falta cada vez menos para celebrar nuestro casamiento. Guardá la fecha en tu calendario y acompañanos en este día inolvidable.
-                    </p>
-
-                    <!-- Contador regresivo (Días : Hs : Min : Seg) -->
-                    <div id="wedding-countdown" class="pt-3 pb-2 flex items-start justify-center gap-4 sm:gap-7 select-none" aria-label="Cuenta regresiva para la boda">
-                        <div class="flex flex-col items-center">
-                            <span id="cd-days" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-champagne tabular-nums">00</span>
-                            <span class="text-[10px] uppercase tracking-[0.25em] text-pencil mt-1.5">Días</span>
-                        </div>
-                        <span class="font-serif text-2xl sm:text-3xl text-champagne/45 pt-1">:</span>
-                        <div class="flex flex-col items-center">
-                            <span id="cd-hours" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-champagne tabular-nums">00</span>
-                            <span class="text-[10px] uppercase tracking-[0.25em] text-pencil mt-1.5">Hs</span>
-                        </div>
-                        <span class="font-serif text-2xl sm:text-3xl text-champagne/45 pt-1">:</span>
-                        <div class="flex flex-col items-center">
-                            <span id="cd-minutes" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-champagne tabular-nums">00</span>
-                            <span class="text-[10px] uppercase tracking-[0.25em] text-pencil mt-1.5">Min</span>
-                        </div>
-                        <span class="font-serif text-2xl sm:text-3xl text-champagne/45 pt-1">:</span>
-                        <div class="flex flex-col items-center">
-                            <span id="cd-seconds" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-champagne tabular-nums">00</span>
-                            <span class="text-[10px] uppercase tracking-[0.25em] text-pencil mt-1.5">Seg</span>
-                        </div>
-                    </div>
-
-                    <!-- Botón para agendar en Google Calendar -->
-                    <div class="pt-3">
-                        <a id="btn-google-calendar"
-                           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nuestra+Boda&dates=20270626T180000/20270627T020000&details=%C2%A1Te+esperamos+para+celebrar+nuestra+boda!&location=Buenos+Aires"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="px-8 py-3.5 rounded-full border border-champagne bg-white text-champagne text-xs sm:text-sm font-medium uppercase tracking-[0.2em] hover:bg-champagne hover:text-white active:scale-95 transition-all duration-300 inline-flex items-center gap-2.5 shadow-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>Agendar Fecha</span>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SECCIÓN 9 (ÚLTIMA): TEXTO A LA DERECHA | DIBUJO A LA IZQUIERDA (Desktop)
-             En Mobile: Texto Arriba | Dibujo Abajo
-             Incluye un botón destacado en la última sección
-             ========================================================= -->
-        <section class="story-section relative min-h-screen h-screen w-full flex flex-col justify-center bg-white px-6 sm:px-14 md:px-24 overflow-hidden" data-index="8">
-            <div class="max-w-6xl mx-auto w-full h-full flex flex-col md:flex-row items-center justify-between py-12 md:py-0 gap-6 md:gap-12">
-                
-                <!-- Bloque de Texto (Arriba en Mobile, Derecha en Desktop) -->
-                <div class="text-content order-1 md:order-2 w-full md:w-1/2 flex flex-col justify-center space-y-5 transition-all duration-700 ease-out">
-                    <span class="text-xs uppercase tracking-[0.28em] text-champagne font-medium">Capítulo IX &mdash; Cierre y Comienzo</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-graphite leading-tight">
-                        Donde cada trazo abre un nuevo camino
-                    </h2>
-                    <div class="w-12 h-px bg-champagne/50"></div>
-                    <p class="text-pencil text-sm sm:text-base lg:text-lg font-light leading-relaxed max-w-md">
-                        Gracias por ser parte de nuestra historia. Podés volver al comienzo para revivir cada instante o preparar todo para el gran día.
-                    </p>
-                    <div class="pt-2 flex flex-wrap items-center gap-4">
-                        <button id="btn-final-action" onclick="scrollToSection(0)"
-                            class="px-7 py-3.5 rounded-full bg-champagne text-white text-xs sm:text-sm font-medium uppercase tracking-[0.18em] shadow-sm hover:bg-graphite active:scale-95 transition-all duration-300 inline-flex items-center gap-2.5">
-                            <span>Comenzar de nuevo</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Bloque de Dibujo a Lápiz (Abajo en Mobile, Izquierda en Desktop) -->
-                <div class="drawing-container order-2 md:order-1 w-full md:w-1/2 h-[42vh] md:h-[65vh] flex items-center justify-center">
-                    <svg class="pencil-svg w-full h-full max-w-md overflow-visible" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: url(#pencil-texture);">
-                        <!-- Lápiz de grafito inclinado dibujando -->
-                        <polygon class="pencil-path" points="255,75 305,125 155,275 105,225" stroke="#262626" stroke-width="2.2" stroke-linejoin="round"/>
-                        <!-- Franjas internas del cuerpo del lápiz -->
-                        <line class="pencil-path" x1="238" y1="92" x2="288" y2="142" stroke="#525252" stroke-width="1.2"/>
-                        <line class="pencil-path" x1="122" y1="208" x2="172" y2="258" stroke="#525252" stroke-width="1.2"/>
-
-                        <!-- Punta de madera -->
-                        <polygon class="pencil-path" points="105,225 155,275 82,318" stroke="#262626" stroke-width="2" stroke-linejoin="round"/>
-                        <!-- Mina de grafito -->
-                        <polygon class="pencil-path" points="93,296 104,307 82,318" stroke="#262626" stroke-width="1.8" stroke-linejoin="round"/>
-
-                        <!-- Goma / Borrador superior -->
-                        <path class="pencil-path" d="M255 75 L276 54 C284 46 298 46 306 54 L326 74 C334 82 334 96 326 104 L305 125" stroke="#262626" stroke-width="2" stroke-linejoin="round"/>
-                        <!-- Virola metálica -->
-                        <line class="pencil-path" x1="265" y1="65" x2="315" y2="115" stroke="#404040" stroke-width="1.5"/>
-
-                        <!-- Trazo curvo final dejado por el lápiz -->
-                        <path class="pencil-path" d="M82 318 C120 345, 220 340, 315 295" stroke="#262626" stroke-width="2.2" stroke-linecap="round"/>
-                        <path class="pencil-path" d="M110 332 C160 350, 235 342, 295 312" stroke="#737373" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        // Referencias del DOM
-        const sections = document.querySelectorAll('.story-section');
-        const navDots = document.querySelectorAll('.nav-dot');
-        const btnPrev = document.getElementById('btn-prev');
-        const btnNext = document.getElementById('btn-next');
-        const globalProgress = document.getElementById('global-progress');
-
-        let currentSectionIndex = 0;
-
-        /**
-         * Inicializa todos los trazos SVG calculando su longitud real
-         * para ocultarlos inicialmente mediante strokeDasharray y strokeDashoffset.
-         */
-        function initPencilPaths() {
-            sections.forEach((section, secIdx) => {
-                const paths = section.querySelectorAll('.pencil-path');
-                paths.forEach((path, pathIdx) => {
-                    try {
-                        const length = path.getTotalLength();
-                        path.dataset.length = length;
-                        path.dataset.order = pathIdx / paths.length; // Orden escalonado de dibujo
-                        path.style.strokeDasharray = length;
-                        // La primera sección empieza parcialmente visible para invitar al scroll
-                        path.style.strokeDashoffset = secIdx === 0 ? length * 0.35 : length;
-                    } catch (e) {
-                        console.warn('No se pudo calcular longitud de trazo:', e);
-                    }
-                });
+            const activeCount = Math.round(sectionProgress * wordSpans.length);
+            wordSpans.forEach((span, wIdx) => {
+              if (wIdx < activeCount) {
+                span.classList.add('active');
+              } else {
+                span.classList.remove('active');
+              }
             });
-        }
-
-        /**
-         * Actualiza el progreso del dibujo a lápiz y la aparición del texto
-         * en función de la posición del scroll de cada sección.
-         */
-        function updateOnScroll() {
-            const windowHeight = window.innerHeight;
-            const totalScrollable = document.documentElement.scrollHeight - windowHeight;
-            const currentScroll = window.scrollY;
-
-            // Barra de progreso superior
-            if (totalScrollable > 0) {
-                const globalPercent = Math.min(100, Math.max(0, (currentScroll / totalScrollable) * 100));
-                globalProgress.style.width = `${globalPercent}%`;
-            }
-
-            let closestSection = 0;
-            let minDistanceToCenter = Infinity;
-
-            sections.forEach((section, index) => {
-                const rect = section.getBoundingClientRect();
-                
-                // Detectar qué sección está más centrada en pantalla
-                const distanceToCenter = Math.abs(rect.top);
-                if (distanceToCenter < minDistanceToCenter) {
-                    minDistanceToCenter = distanceToCenter;
-                    closestSection = index;
-                }
-
-                // Calcular progreso de entrada de la sección (0 = abajo fuera de vista, 1 = completamente centrada)
-                // Comienza a dibujarse desde que asoma por la parte inferior hasta que llega al tope
-                let rawProgress = 1 - (rect.top / (windowHeight * 0.85));
-                
-                // Para la primera sección, aseguramos un avance mínimo inicial y completitud al hacer un ligero scroll
-                if (index === 0) {
-                    rawProgress = 0.65 + (Math.abs(rect.top) / (windowHeight * 0.45)) * 0.35;
-                    if (rect.top >= -10) {
-                        // Animación suave de bienvenida en la primera sección al cargar
-                        rawProgress = Math.max(rawProgress, 0.85);
-                    }
-                }
-
-                const progress = Math.min(1, Math.max(0, rawProgress));
-
-                // 1. Animar cada trazo del dibujo a lápiz de forma progresiva
-                const paths = section.querySelectorAll('.pencil-path');
-                paths.forEach((path) => {
-                    const length = parseFloat(path.dataset.length || 0);
-                    if (length > 0) {
-                        // Pequeño desfase para que las líneas se dibujen secuencialmente como una mano real
-                        const startOffset = parseFloat(path.dataset.order || 0) * 0.25;
-                        const localProgress = Math.min(1, Math.max(0, (progress - startOffset) / (1 - startOffset)));
-                        path.style.strokeDashoffset = length * (1 - localProgress);
-                    }
-                });
-
-                // 2. Animar suavemente el bloque de texto
-                const textContent = section.querySelector('.text-content');
-                if (textContent) {
-                    const textOpacity = Math.min(1, Math.max(0.15, progress * 1.3));
-                    const translateY = (1 - progress) * 24;
-                    textContent.style.opacity = textOpacity;
-                    textContent.style.transform = `translateY(${translateY}px)`;
-                }
-            });
-
-            currentSectionIndex = closestSection;
-            updateControlsUI();
-        }
-
-        /**
-         * Actualiza el estado visual de los puntos laterales y botones de flecha
-         */
-        function updateControlsUI() {
-            navDots.forEach((dot, idx) => {
-                if (idx === currentSectionIndex) {
-                    dot.classList.remove('bg-neutral-200');
-                    dot.classList.add('bg-champagne', 'scale-125');
-                } else {
-                    dot.classList.add('bg-neutral-200');
-                    dot.classList.remove('bg-champagne', 'scale-125');
-                }
-            });
-
-            btnPrev.disabled = currentSectionIndex === 0;
-            btnNext.disabled = currentSectionIndex === sections.length - 1;
-        }
-
-        /**
-         * Desplaza suavemente hacia una sección específica por índice
-         */
-        function scrollToSection(index) {
-            const targetIndex = Math.min(sections.length - 1, Math.max(0, index));
-            sections[targetIndex].scrollIntoView({ behavior: 'smooth' });
-        }
-
-        /**
-         * Actualiza el contador regresivo para la próxima fecha del 26 de junio.
-         */
-        function updateWeddingCountdown() {
-            const now = new Date();
-            let targetYear = now.getFullYear();
-            // 26 de junio a las 18:00 hora local
-            let targetDate = new Date(targetYear, 5, 26, 18, 0, 0);
-
-            if (targetDate <= now) {
-                targetYear += 1;
-                targetDate = new Date(targetYear, 5, 26, 18, 0, 0);
-            }
-
-            const diffMs = Math.max(0, targetDate - now);
-            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
-            const seconds = Math.floor((diffMs / 1000) % 60);
-
-            const elDays = document.getElementById('cd-days');
-            const elHours = document.getElementById('cd-hours');
-            const elMinutes = document.getElementById('cd-minutes');
-            const elSeconds = document.getElementById('cd-seconds');
-
-            if (elDays) elDays.textContent = String(days).padStart(2, '0');
-            if (elHours) elHours.textContent = String(hours).padStart(2, '0');
-            if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, '0');
-            if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, '0');
-
-            // Sincronizar el enlace de Google Calendar con el año correspondiente
-            const calLink = document.getElementById('btn-google-calendar');
-            if (calLink) {
-                const nextYear = targetYear;
-                const endDay = new Date(nextYear, 5, 27);
-                const endStr = `${endDay.getFullYear()}${String(endDay.getMonth() + 1).padStart(2, '0')}${String(endDay.getDate()).padStart(2, '0')}T020000`;
-                const startStr = `${nextYear}0626T180000`;
-                calLink.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Nuestra Boda')}&dates=${startStr}/${endStr}&details=${encodeURIComponent('¡Te esperamos para celebrar nuestra boda!')}&location=${encodeURIComponent('Buenos Aires')}`;
-            }
-        }
-
-        // Inicialización al cargar la página
-        window.addEventListener('DOMContentLoaded', () => {
-            initPencilPaths();
-            updateWeddingCountdown();
-            setInterval(updateWeddingCountdown, 1000);
-            // Pequeño retardo para animar el trazo inicial de la primera sección
-            setTimeout(() => {
-                updateOnScroll();
-            }, 100);
+          }
         });
 
-        // Escuchar scroll y redimensionamiento con requestAnimationFrame para máxima fluidez
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    updateOnScroll();
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }, { passive: true });
+        updateNavigationUI();
+        ticking = false;
+      }
 
-        window.addEventListener('resize', updateOnScroll);
-    </script>
+      function updateNavigationUI() {
+        // Mostrar/ocultar flechas de corazón según la sección actual
+        if (currentSectionIndex <= 0) {
+          btnPrev.classList.add('hidden-btn');
+        } else {
+          btnPrev.classList.remove('hidden-btn');
+        }
+
+        if (currentSectionIndex >= sections.length - 1) {
+          btnNext.classList.add('hidden-btn');
+        } else {
+          btnNext.classList.remove('hidden-btn');
+        }
+
+        // Actualizar indicadores laterales
+        dots.forEach((dot, idx) => {
+          if (idx === currentSectionIndex) {
+            dot.classList.remove('w-1.5', 'h-1.5', 'bg-stone-300');
+            dot.classList.add('w-2.5', 'h-2.5', 'bg-gold');
+          } else {
+            dot.classList.remove('w-2.5', 'h-2.5', 'bg-gold');
+            dot.classList.add('w-1.5', 'h-1.5', 'bg-stone-300');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(handleScrollEffects);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', handleScrollEffects);
+
+      // Inicializar estado al cargar (primera sección visible)
+      handleScrollEffects();
+      // Asegurar que la primera sección tenga su texto legible al abrir
+      setTimeout(() => {
+        const firstWords = sections[0].querySelectorAll('.reveal-word');
+        firstWords.forEach((w, i) => {
+          setTimeout(() => w.classList.add('active'), i * 35);
+        });
+      }, 250);
+
+      // 5. Navegación global por botones de corazón y teclado
+      window.scrollToSection = function(index) {
+        const targetIdx = Math.max(0, Math.min(sections.length - 1, index));
+        sections[targetIdx].scrollIntoView({ behavior: 'smooth' });
+      };
+
+      window.navigateSection = function(delta) {
+        const nextIdx = Math.max(0, Math.min(sections.length - 1, currentSectionIndex + delta));
+        scrollToSection(nextIdx);
+      };
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('rsvp-modal');
+        if (!modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeRsvpModal();
+          return;
+        }
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          navigateSection(1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          navigateSection(-1);
+        }
+      });
+    });
+
+    // 6. Modal RSVP
+    function openRsvpModal() {
+      const modal = document.getElementById('rsvp-modal');
+      document.getElementById('rsvp-form-container').classList.remove('hidden');
+      document.getElementById('rsvp-success').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRsvpModal() {
+      const modal = document.getElementById('rsvp-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const attending = document.querySelector('input[name="attending"]:checked').value;
+      const successText = document.getElementById('rsvp-success-text');
+
+      if (attending === 'si') {
+        successText.textContent = `¡Qué alegría contar con vos, ${name}! Nos vemos el 26 de Junio.`;
+      } else {
+        successText.textContent = `Gracias por avisarnos, ${name}. Te vamos a extrañar y brindaremos por vos.`;
+      }
+
+      document.getElementById('rsvp-form-container').classList.add('hidden');
+      document.getElementById('rsvp-success').classList.remove('hidden');
+      document.getElementById('rsvp-form').reset();
+    }
+
+    // 7. Música instrumental romántica de fondo en bucle (Web Audio API) con control exclusivo de Mute/Unmute
+    let audioCtx = null;
+    let masterGain = null;
+    let isMuted = false;
+    let isLoopStarted = false;
+    let musicInterval = null;
+
+    const ICON_SPEAKER_ON = `
+      <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    `;
+
+    const ICON_SPEAKER_MUTED = `
+      <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    `;
+
+    function updateMuteButtonUI() {
+      const iconContainer = document.getElementById('music-icon');
+      const labelEl = document.getElementById('music-label');
+      const btnEl = document.getElementById('music-toggle');
+
+      if (isMuted) {
+        iconContainer.innerHTML = ICON_SPEAKER_MUTED;
+        if (labelEl) labelEl.textContent = 'Activar';
+        btnEl.setAttribute('aria-label', 'Activar música de fondo');
+        btnEl.classList.add('opacity-80');
+      } else {
+        iconContainer.innerHTML = ICON_SPEAKER_ON;
+        if (labelEl) labelEl.textContent = 'Silenciar';
+        btnEl.setAttribute('aria-label', 'Silenciar música de fondo');
+        btnEl.classList.remove('opacity-80');
+      }
+    }
+
+    function initBackgroundMusic() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(isMuted ? 0 : 1, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        if (!isLoopStarted) {
+          isLoopStarted = true;
+
+          // Progresión instrumental romántica y suave (arpegio tipo piano/arpa cálido)
+          const progression = [
+            [261.63, 329.63, 392.00, 493.88, 523.25], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [196.00, 246.94, 293.66, 392.00, 440.00]  // G6/9
+          ];
+          let barIndex = 0;
+
+          const playWarmNote = (freq, delay, duration, peakGain) => {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime + delay;
+
+            // Oscilador principal suave (sine) + armónico sutil (triangle)
+            const oscMain = audioCtx.createOscillator();
+            const oscHarmonic = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+
+            oscMain.type = 'sine';
+            oscMain.frequency.setValueAtTime(freq, now);
+
+            oscHarmonic.type = 'triangle';
+            oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const harmonicGain = audioCtx.createGain();
+            harmonicGain.gain.setValueAtTime(0.12, now);
+
+            noteGain.gain.setValueAtTime(0.0001, now);
+            noteGain.gain.exponentialRampToValueAtTime(peakGain, now + 0.18);
+            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            oscMain.connect(noteGain);
+            oscHarmonic.connect(harmonicGain);
+            harmonicGain.connect(noteGain);
+            noteGain.connect(masterGain);
+
+            oscMain.start(now);
+            oscHarmonic.start(now);
+            oscMain.stop(now + duration + 0.05);
+            oscHarmonic.stop(now + duration + 0.05);
+          };
+
+          const playBar = () => {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const chord = progression[barIndex % progression.length];
+            // Nota grave de acompañamiento
+            playWarmNote(chord[0] / 2, 0, 3.4, 0.04);
+            // Arpegio ascendente romántico
+            chord.forEach((freq, idx) => {
+              playWarmNote(freq, idx * 0.52, 2.8, 0.028);
+            });
+            barIndex++;
+          };
+
+          playBar();
+          musicInterval = setInterval(playBar, 2800);
+        }
+      } catch (err) {
+        console.warn('Web Audio API no disponible:', err);
+      }
+    }
+
+    // Intentar iniciar música automáticamente al entrar y asegurar arranque en la primera interacción del usuario
+    function unlockAudioOnInteraction() {
+      initBackgroundMusic();
+      if (audioCtx && audioCtx.state === 'running') {
+        ['click', 'touchstart', 'keydown', 'scroll', 'wheel'].forEach(evt => {
+          window.removeEventListener(evt, unlockAudioOnInteraction);
+        });
+      }
+    }
+
+    window.addEventListener('load', () => {
+      initBackgroundMusic();
+      ['click', 'touchstart', 'keydown', 'scroll', 'wheel'].forEach(evt => {
+        window.addEventListener(evt, unlockAudioOnInteraction, { passive: true });
+      });
+    });
+
+    // Función exclusiva para mutear/desmutear sin detener el bucle de fondo
+    function toggleMuteMusic() {
+      initBackgroundMusic();
+      isMuted = !isMuted;
+
+      if (masterGain && audioCtx) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(isMuted ? 0 : 1, now, 0.05);
+      }
+
+      updateMuteButtonUI();
+    }
+  </script>
 </body>
 </html>
